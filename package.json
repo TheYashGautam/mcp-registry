@@ -1,0 +1,14 @@
+{
+  "name": "mcp-registry",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Community-updatable registry of MCP servers for mcp-brew (mcp-cli).",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.js"
+  },
+  "license": "MIT"
+}
