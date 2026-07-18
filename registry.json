@@ -133,5 +133,14 @@
     "package": "@notionhq/notion-mcp-server",
     "version": "2.4.1",
     "env": { "NOTION_API_KEY": "${NOTION_API_KEY}" }
+  },
+  {
+    "name": "xquik",
+    "description": "Hosted X data workflows through an OAuth 2.1 MCP endpoint. Not affiliated with X Corp.",
+    "command": "npx",
+    "package": "mcp-remote",
+    "version": "0.1.38",
+    "extraArgs": ["https://xquik.com/mcp"],
+    "env": {}
   }
 ]

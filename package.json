@@ -8,7 +8,8 @@
     "node": ">=18"
   },
   "scripts": {
-    "validate": "node scripts/validate.js"
+    "test": "node --test",
+    "validate": "npm test && node scripts/validate.js"
   },
   "license": "MIT"
 }
