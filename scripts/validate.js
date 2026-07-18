@@ -3,6 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { validateRegistryEntries } from "./schema.js";
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const registryPath = path.join(__dirname, "..", "registry.json");
 
@@ -20,8 +22,7 @@ if (!Array.isArray(registry)) {
   process.exit(1);
 }
 
-const failures = [];
-const seenNames = new Set();
+const failures = validateRegistryEntries(registry);
 
 function fail(name, message) {
   failures.push(`${name}: ${message}`);
@@ -45,31 +46,17 @@ async function checkPypi(entry) {
   }
 }
 
-for (const entry of registry) {
-  const name = typeof entry?.name === "string" ? entry.name : "(unnamed entry)";
-
-  if (seenNames.has(name)) fail(name, "duplicate name in registry");
-  seenNames.add(name);
-
-  for (const field of ["name", "description", "command", "package", "version"]) {
-    if (typeof entry[field] !== "string" || entry[field].length === 0) {
-      fail(name, `missing/invalid required field "${field}"`);
-    }
-  }
-  if (!["npx", "uvx"].includes(entry.command)) {
-    fail(name, `unsupported command "${entry.command}" (must be "npx" or "uvx")`);
-  }
-  if (entry.extraArgs !== undefined && !Array.isArray(entry.extraArgs)) {
-    fail(name, "extraArgs must be an array");
-  }
-  if (entry.env !== undefined && (typeof entry.env !== "object" || Array.isArray(entry.env))) {
-    fail(name, "env must be an object");
-  }
-}
-
 const upstreamChecks = registry
-  .filter((e) => ["npx", "uvx"].includes(e.command) && typeof e.package === "string" && typeof e.version === "string")
-  .map((e) => (e.command === "npx" ? checkNpm(e) : checkPypi(e)));
+  .filter(
+    (entry) =>
+      entry !== null &&
+      typeof entry === "object" &&
+      !Array.isArray(entry) &&
+      ["npx", "uvx"].includes(entry.command) &&
+      typeof entry.package === "string" &&
+      typeof entry.version === "string",
+  )
+  .map((entry) => (entry.command === "npx" ? checkNpm(entry) : checkPypi(entry)));
 
 await Promise.all(upstreamChecks);
 
