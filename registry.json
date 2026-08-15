@@ -133,5 +133,13 @@
     "package": "@notionhq/notion-mcp-server",
     "version": "2.4.1",
     "env": { "NOTION_API_KEY": "${NOTION_API_KEY}" }
+  },
+  {
+    "name": "palisade-dmarc-agent",
+    "description": "Manage DMARC, SPF, DKIM, BIMI, MTA-STS, DNS, and email authentication.",
+    "command": "npx",
+    "package": "@palisadeemail/mcp",
+    "version": "0.1.2",
+    "env": { "PALISADE_API_KEY": "${PALISADE_API_KEY}" }
   }
 ]
