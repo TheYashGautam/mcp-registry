@@ -1,5 +1,14 @@
 [
   {
+    "name": "agent-qa",
+    "description": "Run natural-language web and mobile regression tests through a local MCP server.",
+    "command": "npx",
+    "package": "agent-qa",
+    "version": "0.1.21",
+    "extraArgs": ["mcp"],
+    "env": {}
+  },
+  {
     "name": "github",
     "description": "Read/write GitHub repos, issues, and PRs.",
     "command": "npx",
